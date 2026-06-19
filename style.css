@@ -1,0 +1,179 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #ffffff;
+    color: #4a4a4a;
+}
+
+/* Header & Navbar Styling */
+header {
+    padding: 20px 80px;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar a:hover {
+  color: #000000;
+  transition: color 0.3s ease;
+   transition: background-color 0.3s ease;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #555;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #777;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.user-badge {
+    background-color: #eef7ff;
+    color: #4dbbff;
+    padding: 10px 25px;
+    border-radius: 12px;
+    font-weight: bold;
+}
+
+.user-badge:hover {
+  cursor: pointer;
+    background-color: #d0eaff;
+    color: #2fb4ff;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Hero Section Styling */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 60px 80px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.hero-content {
+    flex: 1;
+    max-width: 600px;
+}
+
+.hero-content h1 {
+    font-size: 48px;
+    color: #444;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.blue-text {
+    color: #2fb4ff;
+}
+
+.hero-content p {
+    font-size: 18px;
+    color: #a0a0a0;
+    line-height: 1.6;
+    margin-bottom: 35px;
+}
+
+.cta-button {
+    background-color: #2fb4ff;
+    color: white;
+    border: none;
+    padding: 15px 35px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 15px;
+    cursor: pointer;
+    box-shadow: 0px 8px 15px rgba(47, 180, 255, 0.3);
+    transition: background-color 0.3s ease;
+}
+
+.cta-button:hover {
+    background-color: #1e9edb;
+}
+
+/* Image Illustration Area */
+.hero-image {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.hero-image img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Responsive Design for smaller screens */
+@media (max-width: 992px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+    .hero-content {
+        margin-bottom: 50px;
+    }
+    .hero-image {
+        justify-content: center;
+    }
+    header {
+        padding: 20px;
+    }
+}
+
+@keyframes orbitSqueeze {
+    0% {
+        transform: translate(0, 0) rotate(0deg) scale(1, 1);
+    }
+    25% {
+        /* Moving up-right, squeezing vertically */
+        transform: translate(30px, -20px) rotate(2deg) scale(0.92, 1.08);
+    }
+    50% {
+        /* Peak of the orbit, squeezing horizontally */
+        transform: translate(0, -40px) rotate(0deg) scale(1.1, 0.9);
+    }
+    75% {
+        /* Moving up-left, squeezing vertically again */
+        transform: translate(-30px, -20px) rotate(-2deg) scale(0.92, 1.08);
+    }
+    100% {
+        transform: translate(0, 0) rotate(0deg) scale(1, 1);
+    }
+}
+
+.hero-image {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+    /* Adding perspective makes the rotation feel more 3D */
+    perspective: 1000px; 
+}
+
+.hero-image img{
+    max-width: 100%;
+    height: auto;
+    /* Applying the custom animation */
+    animation: orbitSqueeze 4s ease-in-out infinite;
+    /* Optional: filter to make the colors pop like the source image */
+    filter: drop-shadow(0 20px 30px rgba(0,0,0,0.1));
+}
