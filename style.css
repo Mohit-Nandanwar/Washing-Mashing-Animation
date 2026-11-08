@@ -1,0 +1,125 @@
+/* Body and Page Reset */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f7f9fc;
+}
+
+/* Navigation Bar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #2a9d8f;
+  padding: 15px 40px;
+  color: white;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 25px;
+}
+
+.nav-links li a {
+  text-decoration: none;
+  color: white;
+  font-size: 16px;
+}
+
+.nav-links li a:hover {
+  text-decoration: underline;
+}
+
+.username {
+  font-size: 16px;
+}
+
+/* Hero Section */
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 60px 50px;
+  min-height: 80vh;
+}
+
+.hero-content {
+  width: 50%;
+}
+
+.hero-content h1 {
+  font-size: 38px;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.highlight {
+  color: #2a9d8f;
+}
+
+.hero-content p {
+  font-size: 18px;
+  line-height: 1.6;
+  color: #555;
+  margin-bottom: 30px;
+}
+
+.btn {
+  background-color: #2a9d8f;
+  color: white;
+  padding: 12px 28px;
+  font-size: 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background-color: #21867a;
+}
+
+/* Hero Image Section */
+.hero-image {
+  width: 45%;
+  height: 400px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-image img {
+  width: 200px;
+  animation: orbitSqueeze 5s linear infinite;
+}
+
+/* 
+  True Circular Orbit and Prominent Squeeze Animation:
+  - rotate() + translateX() moves the image in a true circle around the center point.
+  - The counter rotate(-deg) keeps the image upright while it orbits.
+  - scale(x, y) creates an attention-grabbing squeeze and squash effect during rotation.
+*/
+@keyframes orbitSqueeze {
+  0% {
+    transform: rotate(0deg) translateX(45px) rotate(0deg) scale(1, 1);
+  }
+  25% {
+    transform: rotate(90deg) translateX(45px) rotate(-90deg) scale(0.65, 1.35);
+  }
+  50% {
+    transform: rotate(180deg) translateX(45px) rotate(-180deg) scale(1.35, 0.65);
+  }
+  75% {
+    transform: rotate(270deg) translateX(45px) rotate(-270deg) scale(0.65, 1.35);
+  }
+  100% {
+    transform: rotate(360deg) translateX(45px) rotate(-360deg) scale(1, 1);
+  }
+}
